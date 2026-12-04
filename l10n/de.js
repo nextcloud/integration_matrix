@@ -31,7 +31,7 @@ OC.L10N.register(
     "Register OAuth client" : "OAuth-Client registrieren",
     "The stored OAuth client was registered for {matrixUrl}. Register a new client for the currently selected server to enable OAuth again." : "Der gespeicherte OAuth-Client wurde registriert für {matrixUrl}. Einen neuen Client für den aktuell ausgewählten Server registrieren, um OAuth erneut zu aktivieren.",
     "OAuth client ID" : "OAuth-Client-ID",
-    "Client ID of your Matrix OAuth application" : "Client-ID Ihrer Matrix OAuth-Anwendung",
+    "Client ID of your Matrix OAuth application" : "Client-ID deiner Matrix OAuth-Anwendung",
     "OAuth client secret" : "OAuth-Clientgeheimnis",
     "Optional for public PKCE clients" : "Optional für öffentliche PKCE-Clients",
     "Use a pop-up for OAuth login" : "Pop-up für die OAuth-Anmeldung verwenden",
