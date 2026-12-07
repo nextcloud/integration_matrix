@@ -85,7 +85,7 @@
     "You need to connect to a Matrix server before using the Matrix integration." : "Sie müssen eine Verbindung zu einem Matrix-Server herstellen, bevor Sie die Matrix-Integration nutzen können.",
     "Do you want to connect to {matrixUrl} with OAuth now?" : "Möchten Sie sich jetzt per OAuth mit {matrixUrl} verbinden?",
     "Do you want to go to \"Connected accounts\" in your personal settings?" : "Möchten Sie in Ihren persönlichen Einstellungen zu \"Verbundene Konten\" wechseln?",
-    "Go to settings" : "Gehe zu den Einstellungen",
+    "Go to settings" : "Zu den Einstellungen",
     "Upload files" : "Dateien hochladen",
     "Public links" : "Öffentliche Links",
     "Internal links (Only works for users with access to the files)" : "Interne Links (Funktioniert nur für Benutzer mit Zugriff auf die Dateien)"
