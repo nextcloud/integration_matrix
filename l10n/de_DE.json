@@ -70,7 +70,7 @@
     "_Send file to an Element/Matrix room_::_Send files to an Element/Matrix room_" : ["Datei an einen Element/Matrix-Raum senden","Dateien an einen Element/Matrix-Raum senden"],
     "_Send link to an Element/Matrix room_::_Send links to an Element/Matrix room_" : ["Link an einen Element/Matrix-Raum senden","Links an einen Element/Matrix-Raum senden"],
     "_Send file_::_Send files_" : ["Datei senden","Dateien senden"],
-    "_Send link_::_Send links_" : ["Link teilen","Links senden"],
+    "_Send link_::_Send links_" : ["Link senden","Links senden"],
     "_Send file to Element/Matrix_::_Send files to Element/Matrix_" : ["Datei an Element/Matrix senden","Dateien an Element/Matrix senden"],
     "_{number} link was sent to {roomName}_::_{number} links were sent to {roomName}_" : ["{number} Link wurde an {roomName} gesendet","{number} Links wurden an {roomName} gesendet"],
     "Failed to send links to Matrix" : "Links konnten nicht an Matrix gesendet werden",
