@@ -27,6 +27,7 @@ OC.L10N.register(
     "_Send link_::_Send links_" : ["Изпращане на връзки","Изпращане на връзки"],
     "Nothing" : "Нищо",
     "Go to settings" : "Отидете в настройките",
+    "Upload files" : "Качване на файлове",
     "Public links" : "Публични връзки",
     "Internal links (Only works for users with access to the files)" : "Вътрешни връзки (Работи само за потребители с достъп до файловете)"
 },

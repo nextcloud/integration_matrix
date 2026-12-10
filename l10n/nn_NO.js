@@ -7,6 +7,7 @@ OC.L10N.register(
     "Type" : "Skriv",
     "Set expiration date" : "Set utløpsdato",
     "Comment" : "Kommentér",
-    "Cancel" : "Cancel"
+    "Cancel" : "Cancel",
+    "Upload files" : "Last opp filer"
 },
 "nplurals=2; plural=(n != 1);");

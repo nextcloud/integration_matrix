@@ -7,6 +7,7 @@ OC.L10N.register(
     "Type" : "Tipo",
     "Set expiration date" : "Uzi limdaton",
     "Comment" : "Komento",
-    "Cancel" : "Cancel"
+    "Cancel" : "Cancel",
+    "Upload files" : "Alŝuti dosierojn"
 },
 "nplurals=2; plural=(n != 1);");
