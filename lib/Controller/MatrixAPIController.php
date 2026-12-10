@@ -10,6 +10,7 @@ namespace OCA\Matrix\Controller;
 
 use Exception;
 use OC\User\NoUserException;
+use OCA\Matrix\AuditLog\Operation;
 use OCA\Matrix\Service\MatrixAPIService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
@@ -18,6 +19,7 @@ use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\DataDisplayResponse;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\Http\Response;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\Files\NotPermittedException;
 use OCP\Http\Client\IResponse;
 use OCP\IRequest;
@@ -29,6 +31,7 @@ class MatrixAPIController extends Controller {
 		string $appName,
 		IRequest $request,
 		private MatrixAPIService $matrixAPIService,
+		private IEventDispatcher $eventDispatcher,
 		private ?string $userId,
 	) {
 		parent::__construct($appName, $request);
@@ -119,6 +122,11 @@ class MatrixAPIController extends Controller {
 		if (isset($result['error'])) {
 			return new DataResponse($result['error'], Http::STATUS_BAD_REQUEST);
 		}
+		$this->eventDispatcher->dispatchTyped(Operation::FileSent->event('User %s sent file %d to Matrix room %s', [
+			'userId' => $this->userId,
+			'fileId' => $fileId,
+			'roomId' => $roomId,
+		]));
 		return new DataResponse($result);
 	}
 

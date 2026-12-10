@@ -9,6 +9,7 @@
 namespace OCA\Matrix\Controller;
 
 use OCA\Matrix\AppInfo\Application;
+use OCA\Matrix\AuditLog\Operation;
 use OCA\Matrix\Service\MatrixAPIService;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
@@ -21,6 +22,7 @@ use OCP\AppFramework\Http\TemplateResponse;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\AppFramework\Services\IInitialState;
 use OCP\Config\IUserConfig;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IURLGenerator;
@@ -42,6 +44,7 @@ class ConfigController extends Controller {
 		private IL10N $l,
 		private IInitialState $initialStateService,
 		private MatrixAPIService $matrixAPIService,
+		private IEventDispatcher $eventDispatcher,
 		private ?string $userId,
 	) {
 		parent::__construct($appName, $request);
@@ -172,6 +175,9 @@ class ConfigController extends Controller {
 				foreach (['token', 'user_id', 'user_name', 'user_displayname', 'user_avatar_url', 'refresh_token', 'token_expires_at'] as $configKey) {
 					$this->userConfig->deleteUserConfig($this->userId, Application::APP_ID, $configKey);
 				}
+				$this->eventDispatcher->dispatchTyped(Operation::AccountDisconnected->event('User %s disconnected their Matrix account', [
+					'userId' => $this->userId,
+				]));
 			} else {
 				if ($key === 'url') {
 					if ($value === '') {
@@ -195,6 +201,8 @@ class ConfigController extends Controller {
 			$result = $this->storeUserInfo();
 			if (($result['user_name'] ?? '') === '') {
 				$this->userConfig->deleteUserConfig($this->userId, Application::APP_ID, 'token');
+			} else {
+				$this->dispatchAccountConnected($result['user_id']);
 			}
 		}
 		return new DataResponse($result);
@@ -207,6 +215,7 @@ class ConfigController extends Controller {
 	 */
 	public function setAdminConfig(array $values): DataResponse {
 		$clientIdWasUpdated = isset($values['client_id']) && is_string($values['client_id']);
+		$changedKeys = [];
 
 		foreach ($values as $key => $value) {
 			if (!is_string($key) || !is_string($value) || $key === 'client_secret') {
@@ -216,6 +225,7 @@ class ConfigController extends Controller {
 				if ($value === '') {
 					$this->appConfig->deleteAppValue('oauth_instance_url');
 					$this->appConfig->deleteAppValue('oauth_instance_api_url');
+					$changedKeys[] = $key;
 					continue;
 				} else {
 					$value = $this->matrixAPIService->normalizeMatrixUrl($value);
@@ -224,6 +234,7 @@ class ConfigController extends Controller {
 				}
 			}
 			$this->appConfig->setAppValueString($key, $value, lazy: true);
+			$changedKeys[] = $key;
 		}
 
 		if ($clientIdWasUpdated) {
@@ -231,6 +242,7 @@ class ConfigController extends Controller {
 			$adminOauthApiUrl = $this->appConfig->getAppValueString('oauth_instance_api_url', lazy: true);
 			$this->appConfig->setAppValueString('registered_client_api_url', $adminOauthApiUrl, lazy: true);
 		}
+		$this->dispatchAdminConfigUpdated($changedKeys);
 
 		return new DataResponse([]);
 	}
@@ -243,6 +255,7 @@ class ConfigController extends Controller {
 	#[PasswordConfirmationRequired]
 	public function setSensitiveAdminConfig(array $values): DataResponse {
 		$clientSecretWasUpdated = isset($values['client_secret']) && is_string($values['client_secret']);
+		$changedKeys = [];
 
 		foreach ($values as $key => $value) {
 			if (!is_string($key) || !is_string($value)) {
@@ -250,6 +263,7 @@ class ConfigController extends Controller {
 			}
 			if ($key === 'client_secret') {
 				$this->appConfig->setAppValueString($key, $value, lazy: true, sensitive: $value !== '');
+				$changedKeys[] = $key;
 			}
 		}
 
@@ -258,6 +272,7 @@ class ConfigController extends Controller {
 			$adminOauthApiUrl = $this->appConfig->getAppValueString('oauth_instance_api_url', lazy: true);
 			$this->appConfig->setAppValueString('registered_client_api_url', $adminOauthApiUrl, lazy: true);
 		}
+		$this->dispatchAdminConfigUpdated($changedKeys);
 
 		return new DataResponse([]);
 	}
@@ -312,6 +327,10 @@ class ConfigController extends Controller {
 			$this->appConfig->deleteAppValue('client_secret');
 		}
 		$this->appConfig->setAppValueString('registered_client_api_url', $storedAdminOauthApiUrl, lazy: true);
+		$this->eventDispatcher->dispatchTyped(Operation::OauthClientRegistered->event('Matrix OAuth client %s was registered at %s', [
+			'clientId' => $clientId,
+			'oauthInstanceUrl' => $oauthUrl,
+		]));
 
 		return new DataResponse([
 			'client_id' => $clientId,
@@ -437,6 +456,7 @@ class ConfigController extends Controller {
 			return $this->redirectToSettingsError($this->l->t('The OAuth access token could not be used with the Matrix client-server API'));
 		}
 		$this->userConfig->deleteUserConfig($this->userId, Application::APP_ID, 'oauth_origin');
+		$this->dispatchAccountConnected($userInfo['user_id']);
 
 		if ($usePopup) {
 			return new RedirectResponse($this->urlGenerator->linkToRoute('integration_matrix.config.popupSuccessPage', [
@@ -478,6 +498,30 @@ class ConfigController extends Controller {
 			$this->urlGenerator->linkToRoute('settings.PersonalSettings.index', ['section' => 'connected-accounts'])
 			. '?matrixToken=error&message=' . urlencode($message)
 		);
+	}
+
+	/**
+	 * Writes the audit log entry for a connected Matrix account
+	 */
+	private function dispatchAccountConnected(string $matrixUserId): void {
+		$this->eventDispatcher->dispatchTyped(Operation::AccountConnected->event('User %s connected the Matrix account %s', [
+			'userId' => $this->userId,
+			'externalUserName' => $matrixUserId,
+		]));
+	}
+
+	/**
+	 * Writes the audit log entry for changed admin settings, if any were changed
+	 *
+	 * @param list<string> $changedKeys names of the changed settings
+	 */
+	private function dispatchAdminConfigUpdated(array $changedKeys): void {
+		if ($changedKeys === []) {
+			return;
+		}
+		$this->eventDispatcher->dispatchTyped(Operation::AdminConfigUpdated->event('Matrix integration admin settings were changed: %s', [
+			'changedKeys' => implode(', ', $changedKeys),
+		]));
 	}
 
 	private function isOAuthPossible(string $adminOauthApiUrl, string $clientId, string $registeredClientApiUrl): bool {
