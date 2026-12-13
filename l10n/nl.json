@@ -5,20 +5,27 @@
     "OAuth access token refused" : "OAuth toegangstoken geweigerd",
     "Bad HTTP method" : "Foute HTTP methode",
     "Connected accounts" : "Verbonden accounts",
+    "Invalid access token" : "Ongeldig toegangstoken",
     "Connected as {user}" : "Verbonden als {user}",
     "Disconnect" : "Verbinding verbreken",
     "Access token" : "Access token",
     "Password" : "Wachtwoord",
+    "Message to send with the files" : "Bericht om met de bestanden mee te sturen",
     "View only" : "Alleen bekijken",
     "Edit" : "Bewerken",
     "Files" : "Bestanden",
     "Room" : "Ruimte",
     "Type" : "Type",
     "Set expiration date" : "Instellen vervaldatum",
+    "Expires on" : "Verloopt op",
+    "Set link password" : "Wachtwoord voor link instellen",
     "Comment" : "Reactie",
     "Cancel" : "Annuleer",
+    "_Send file_::_Send files_" : ["Bestand verzenden","Bestanden verzenden"],
+    "_Send link_::_Send links_" : ["Link verzenden","Links verzenden"],
     "Go to settings" : "Ga naar instellingen",
     "Upload files" : "Bestanden uploaden",
-    "Public links" : "Openbare links"
+    "Public links" : "Openbare links",
+    "Internal links (Only works for users with access to the files)" : "Interne links (werkt alleen voor gebruikers met toegang tot de bestanden)"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }
