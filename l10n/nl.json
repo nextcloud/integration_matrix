@@ -23,6 +23,8 @@
     "Cancel" : "Annuleer",
     "_Send file_::_Send files_" : ["Bestand verzenden","Bestanden verzenden"],
     "_Send link_::_Send links_" : ["Link verzenden","Links verzenden"],
+    "Nothing" : "Niets",
+    "_{fileName} was sent to {roomName}_::_{count} files were sent to {roomName}_" : ["{fileName} is verzonden naar {roomName}","{count} bestanden zijn verzonden naar {roomName}"],
     "Go to settings" : "Ga naar instellingen",
     "Upload files" : "Bestanden uploaden",
     "Public links" : "Openbare links",
