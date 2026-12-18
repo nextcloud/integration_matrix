@@ -9,6 +9,7 @@
 namespace OCA\Matrix\Controller;
 
 use OCA\Matrix\AppInfo\Application;
+use OCA\Matrix\AuditLog\AuditLogger;
 use OCA\Matrix\AuditLog\Operation;
 use OCA\Matrix\Service\MatrixAPIService;
 use OCP\AppFramework\Controller;
@@ -22,7 +23,6 @@ use OCP\AppFramework\Http\TemplateResponse;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\AppFramework\Services\IInitialState;
 use OCP\Config\IUserConfig;
-use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IURLGenerator;
@@ -44,7 +44,7 @@ class ConfigController extends Controller {
 		private IL10N $l,
 		private IInitialState $initialStateService,
 		private MatrixAPIService $matrixAPIService,
-		private IEventDispatcher $eventDispatcher,
+		private AuditLogger $auditLogger,
 		private ?string $userId,
 	) {
 		parent::__construct($appName, $request);
@@ -175,9 +175,9 @@ class ConfigController extends Controller {
 				foreach (['token', 'user_id', 'user_name', 'user_displayname', 'user_avatar_url', 'refresh_token', 'token_expires_at'] as $configKey) {
 					$this->userConfig->deleteUserConfig($this->userId, Application::APP_ID, $configKey);
 				}
-				$this->eventDispatcher->dispatchTyped(Operation::AccountDisconnected->event('User %s disconnected their Matrix account', [
-					'userId' => $this->userId,
-				]));
+				$this->auditLogger->log(Operation::AccountDisconnected, 'User %s disconnected their Matrix account', 
+					['userId' => $this->userId]
+				);
 			} else {
 				if ($key === 'url') {
 					if ($value === '') {
@@ -327,10 +327,10 @@ class ConfigController extends Controller {
 			$this->appConfig->deleteAppValue('client_secret');
 		}
 		$this->appConfig->setAppValueString('registered_client_api_url', $storedAdminOauthApiUrl, lazy: true);
-		$this->eventDispatcher->dispatchTyped(Operation::OauthClientRegistered->event('Matrix OAuth client %s was registered at %s', [
+		$this->auditLogger->log(Operation::OauthClientRegistered, 'Matrix OAuth client %s was registered at %s', [
 			'clientId' => $clientId,
 			'oauthInstanceUrl' => $oauthUrl,
-		]));
+		]);
 
 		return new DataResponse([
 			'client_id' => $clientId,
@@ -504,10 +504,10 @@ class ConfigController extends Controller {
 	 * Writes the audit log entry for a connected Matrix account
 	 */
 	private function dispatchAccountConnected(string $matrixUserId): void {
-		$this->eventDispatcher->dispatchTyped(Operation::AccountConnected->event('User %s connected the Matrix account %s', [
+		$this->auditLogger->log(Operation::AccountConnected, 'User %s connected the Matrix account %s', [
 			'userId' => $this->userId,
 			'externalUserName' => $matrixUserId,
-		]));
+		]);
 	}
 
 	/**
@@ -519,9 +519,9 @@ class ConfigController extends Controller {
 		if ($changedKeys === []) {
 			return;
 		}
-		$this->eventDispatcher->dispatchTyped(Operation::AdminConfigUpdated->event('Matrix integration admin settings were changed: %s', [
+		$this->auditLogger->log(Operation::AdminConfigUpdated, 'Matrix integration admin settings were changed: %s', [
 			'changedKeys' => implode(', ', $changedKeys),
-		]));
+		]);
 	}
 
 	private function isOAuthPossible(string $adminOauthApiUrl, string $clientId, string $registeredClientApiUrl): bool {
