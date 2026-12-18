@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace OCA\Matrix\Tests\AuditLog;
 
 use OCA\Matrix\AuditLog\Operation;
-use OCP\Log\Audit\CriticalActionPerformedEvent;
 use PHPUnit\Framework\TestCase;
 
 class OperationTest extends TestCase {

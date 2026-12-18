@@ -175,7 +175,7 @@ class ConfigController extends Controller {
 				foreach (['token', 'user_id', 'user_name', 'user_displayname', 'user_avatar_url', 'refresh_token', 'token_expires_at'] as $configKey) {
 					$this->userConfig->deleteUserConfig($this->userId, Application::APP_ID, $configKey);
 				}
-				$this->auditLogger->log(Operation::AccountDisconnected, 'User %s disconnected their Matrix account', 
+				$this->auditLogger->log(Operation::AccountDisconnected, 'User %s disconnected their Matrix account',
 					['userId' => $this->userId]
 				);
 			} else {
