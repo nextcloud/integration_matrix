@@ -238,6 +238,7 @@ import RadioElementSet from './RadioElementSet.vue'
 
 import axios from '@nextcloud/axios'
 import { showError } from '@nextcloud/dialogs'
+import '@nextcloud/dialogs/style.css'
 import { FileType } from '@nextcloud/files'
 import { generateUrl } from '@nextcloud/router'
 import { humanFileSize, SEND_TYPE } from '../utils.js'
