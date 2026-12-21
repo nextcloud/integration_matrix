@@ -11,6 +11,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## 1.3.0 - 2026-12-21
+
+### Added
+- NC 36 support @janepie
+- audit logging @AndyScherzinger [#64](https://github.com/nextcloud/integration_matrix/pull/64)
+
+### Changed
+- updated dependencies @janepie
+
 ## 1.2.0 – 2026-07-21
 
 ### Changed

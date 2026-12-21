@@ -6,6 +6,7 @@
 
 import axios from '@nextcloud/axios'
 import { DialogBuilder, showError } from '@nextcloud/dialogs'
+import '@nextcloud/dialogs/style.css'
 import FileOutlineIcon from 'vue-material-design-icons/FileOutline.vue'
 import LinkVariantIcon from 'vue-material-design-icons/LinkVariant.vue'
 import OpenInNewIcon from 'vue-material-design-icons/OpenInNew.vue'

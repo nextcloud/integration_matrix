@@ -11,8 +11,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 	<name>Element/Matrix integration</name>
 	<summary>Integration of Element/Matrix</summary>
 	<description><![CDATA[Matrix integration lets you send files from Nextcloud Files to Matrix rooms.]]></description>
-	<version>1.2.0</version>
-	<licence>agpl</licence>
+	<version>1.3.0</version>
+	<licence>AGPL-3.0-or-later</licence>
 	<author>Julien Veyssier</author>
 	<namespace>Matrix</namespace>
 	<documentation>
@@ -25,7 +25,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 	<screenshot>https://raw.githubusercontent.com/nextcloud/integration_matrix/main/img/screenshot2.jpg</screenshot>
 	<screenshot>https://raw.githubusercontent.com/nextcloud/integration_matrix/main/img/screenshot3.jpg</screenshot>
 	<dependencies>
-		<nextcloud min-version="34" max-version="35"/>
+		<nextcloud min-version="34" max-version="36"/>
 	</dependencies>
 	<settings>
 		<admin>OCA\Matrix\Settings\Admin</admin>
