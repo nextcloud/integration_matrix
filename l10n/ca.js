@@ -47,7 +47,7 @@ OC.L10N.register(
     "Connect manually with a Matrix server address and an access token." : "Connecteu-vos manualment amb l'adreça d'un servidor de Matrix i un testimoni d'accés.",
     "Matrix server address" : "Adreça del servidor de Matrix",
     "Leave this empty to use the administrator-provided server: {matrixUrl}" : "Deixeu-ho buit per utilitzar el servidor proporcionat per l'administrador: {matrixUrl}",
-    "Access token" : "Testimoni d'aplicació",
+    "Access token" : "Testimoni d'accés",
     "Enter your Matrix access token" : "Introduïu el vostre testimoni d'accés de Matrix",
     "Connect with access token" : "Connecta amb un testimoni d'accés",
     "How to get an access token?" : "Com s'obté un testimoni d'accés?",
