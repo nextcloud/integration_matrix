@@ -9,6 +9,7 @@ OC.L10N.register(
     "Type" : "Tipi",
     "Set expiration date" : "Caktoni datë skadimi",
     "Comment" : "Koment",
-    "Cancel" : "Cancel"
+    "Cancel" : "Cancel",
+    "Upload files" : "Ngarko skedarë"
 },
 "nplurals=2; plural=(n != 1);");

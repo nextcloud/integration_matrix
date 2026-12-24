@@ -26,6 +26,7 @@ OC.L10N.register(
     "_Send link_::_Send links_" : ["Enviar enlace","Enviar enlaces","Enviar enlaces"],
     "Nothing" : "Nada",
     "Go to settings" : "Ir a configuración",
+    "Upload files" : "Subir archivos",
     "Public links" : "Enlaces públicos",
     "Internal links (Only works for users with access to the files)" : "Enlaces internos (solo funciona para usuarios con acceso a los archivos)"
 },

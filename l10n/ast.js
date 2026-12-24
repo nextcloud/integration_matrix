@@ -11,6 +11,7 @@ OC.L10N.register(
     "Type" : "Tipu",
     "Set expiration date" : "Afitar la data de caducidá",
     "Comment" : "Comentariu",
-    "Cancel" : "Cancel"
+    "Cancel" : "Cancel",
+    "Upload files" : "Xubir ficheros"
 },
 "nplurals=2; plural=(n != 1);");

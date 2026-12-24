@@ -24,6 +24,7 @@
     "_Send link_::_Send links_" : ["Enviar enlace","Enviar enlaces","Enviar enlaces"],
     "Nothing" : "Nada",
     "Go to settings" : "Ir a configuración",
+    "Upload files" : "Subir archivos",
     "Public links" : "Enlaces públicos",
     "Internal links (Only works for users with access to the files)" : "Enlaces internos (solo funciona para usuarios con acceso a los archivos)"
 },"pluralForm" :"nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;"
