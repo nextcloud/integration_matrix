@@ -5,6 +5,7 @@ OC.L10N.register(
     "Room" : "Vertrek",
     "Set expiration date" : "Stel vervaldatum",
     "Comment" : "Kommentaar",
-    "Cancel" : "Cancel"
+    "Cancel" : "Cancel",
+    "Upload files" : "Laai lêers op"
 },
 "nplurals=2; plural=(n != 1);");
