@@ -2,8 +2,10 @@ OC.L10N.register(
     "integration_matrix",
     {
     "Connected as {user}" : "เชื่อมต่อเป็น {user} แล้ว",
+    "Password" : "รหัสผ่าน",
     "View only" : "ดูเท่านั้น",
     "Edit" : "แก้ไข",
+    "Files" : "ไฟล์",
     "Room" : "ห้อง",
     "Type" : "ประเภท",
     "Set expiration date" : "กำหนดวันหมดอายุ",
