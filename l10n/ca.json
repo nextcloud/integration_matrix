@@ -50,7 +50,7 @@
     "Connect with access token" : "Connecta amb un testimoni d'accés",
     "How to get an access token?" : "Com s'obté un testimoni d'accés?",
     "Log into your Matrix server account and go to Settings > Help & About > Advanced > Access Token, or use the following command in Element Web: /devtools > Authentication > Credentials." : "Inicieu la sessió al vostre compte del servidor de Matrix i aneu a Paràmetres > Ajuda i quant a > Avançat > Testimoni d'accés, o utilitzeu l'ordre següent a Element Web: /devtools > Authentication > Credentials.",
-    "Add file action to send files to Element/Matrix rooms" : "Afegeix una acció de fitxer per enviar fitxers a sales d'Element/Matrix",
+    "Add file action to send files to Element/Matrix rooms" : "Afegeix una acció de fitxer per a enviar fitxers a sales d'Element/Matrix",
     "Password" : "Contrasenya",
     "Message to send with the files" : "Missatge per enviar amb els fitxers",
     "View only" : "Només visualització",
