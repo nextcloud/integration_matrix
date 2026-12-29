@@ -61,6 +61,6 @@
 		"eslint-webpack-plugin": "^5.0.2",
 		"stylelint-webpack-plugin": "^5.0.0",
 		"vite-plugin-eslint": "^1.8.1",
-		"vite-plugin-stylelint": "^6.3.0"
+		"vite-plugin-stylelint": "^7.0.0"
 	}
 }
