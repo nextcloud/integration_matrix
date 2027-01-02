@@ -86,7 +86,7 @@ OC.L10N.register(
     "Connect to Matrix" : "連線至 Matrix",
     "You need to connect to a Matrix server before using the Matrix integration." : "在使用 Matrix 整合前，您必須連線至 Matrix 伺服器",
     "Do you want to connect to {matrixUrl} with OAuth now?" : "您想要立刻使用 OAuth 連線至 {matrixUrl} 嗎？",
-    "Do you want to go to \"Connected accounts\" in your personal settings?" : "您想要前往「已連線的帳號」個人設定嗎？",
+    "Do you want to go to \"Connected accounts\" in your personal settings?" : "您想要前往「已連結的帳號」個人設定嗎？",
     "Go to settings" : "到設定",
     "Upload files" : "上傳檔案",
     "Public links" : "公開連結",
